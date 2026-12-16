@@ -18,5 +18,4 @@ eval_results_*.json
 biryani-agent/
 recall/
 reference/
-tests/
 LEARNING_PATH.md

@@ -9,3 +9,4 @@ ipykernel
 rank_bm25
 einops
 streamlit
+pytest

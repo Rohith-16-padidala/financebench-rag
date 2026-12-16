@@ -1,5 +1,7 @@
 # Filing Q&A: a RAG project I built to learn how RAG really works
 
+![Python](https://img.shields.io/badge/python-3.10%2B-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![Tests](https://img.shields.io/badge/tests-pytest-informational)
+
 Ask a question about a company's annual report (a 10-K), and get an answer with the page it came from.
 
 > "What is the FY2018 capital expenditure for 3M?" → *$1,577 million (page 59)*
@@ -25,6 +27,41 @@ INDEXING (once per filing)
 ANSWERING (every question)
   question -> search (vector / BM25 / hybrid) -> top pages -> Groq LLM -> answer + sources
 ```
+
+## Quick start
+
+```powershell
+git clone https://github.com/Rohith-16-padidala/financebench-rag.git
+cd financebench-rag
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+copy .env.example .env      # then put your Groq key in .env
+streamlit run app.py
+```
+
+The app lists the filings found in `cache/`. Build that folder first by running the page-extraction cells in `rag.ipynb`. Details are in the [operations guide](docs/OPERATIONS.md).
+
+## Results at a glance
+
+27 questions across 5 filings. "Hit@5" means the correct page was in the top 5 results.
+
+| Setup | Hit@5 |
+|---|---|
+| Baseline (MiniLM) | 41% |
+| Better embeddings with chunk headers (bge-base) | 52% |
+| Searching only the relevant statement (section filter) | **56%** |
+
+The biggest gain came from searching the right section, not from a bigger model. The full numbers, and how far to trust them, are in the [evaluation report](docs/EVALUATION.md).
+
+## Tests
+
+```powershell
+pip install pytest
+pytest tests
+```
+
+The tests are fast. They need no model download, database or API key.
 
 ## Documentation
 
