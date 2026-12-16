@@ -1,0 +1,22 @@
+# secrets
+.env
+
+# environments and caches
+venv/
+__pycache__/
+.pytest_cache/
+.claude/
+
+# generated data (rebuilt by the notebooks)
+chroma_db/
+cache/
+data/
+financebench.json
+eval_results_*.json
+
+# unrelated work kept in the same folder
+biryani-agent/
+recall/
+reference/
+tests/
+LEARNING_PATH.md

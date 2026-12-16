@@ -1,0 +1,11 @@
+sentence-transformers
+chromadb
+groq
+python-dotenv
+pypdf
+datasets
+requests
+ipykernel
+rank_bm25
+einops
+streamlit
